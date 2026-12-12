@@ -1,0 +1,381 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.portada {
+    width: 100%;
+    height: 100vh;
+
+    background-image: url("./assets/portada.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    padding-bottom: 60px;
+}
+
+.boton-entrar {
+    padding: 15px 45px;
+
+    background: rgba(20, 10, 35, 0.75);
+    color: white;
+
+    border: 1px solid #e8c7ff;
+    border-radius: 30px;
+
+    font-size: 20px;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.boton-entrar:hover {
+    transform: scale(1.08);
+    background: rgba(80, 35, 100, 0.9);
+}
+.personajes {
+    display: none;
+    width: 100%;
+    height: 100vh;
+
+    background: #171218;
+
+    justify-content: center;
+    align-items: center;
+}
+
+.tarjetas {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    justify-content: center;
+}
+
+.tarjeta {
+    width: 280px;
+    height: auto;
+
+    cursor: pointer;
+
+    transition: transform 0.3s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-20px) scale(1.03);
+}
+.personajes {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    background: #120d18;
+
+    justify-content: center;
+    align-items: center;
+}
+
+.tarjetas {
+    display: flex;
+    gap: 35px;
+    justify-content: center;
+    align-items: center;
+}
+
+.tarjeta {
+    width: 280px;
+    height: auto;
+    cursor: pointer;
+
+    transition: transform 0.3s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-20px) scale(1.05);
+}
+/* Ficha del personaje */
+.detalle {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    background: #17121f;
+    color: white;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.detalle-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.tarjeta-grande {
+    width: 320px;
+    max-height: 75vh;
+    object-fit: contain;
+    animation: aparecerCarta 0.6s ease;
+}
+
+.descripcion {
+    max-width: 500px;
+    animation: aparecerTexto 0.8s ease;
+}
+
+.descripcion h1 {
+    font-size: 48px;
+    color: #e6c6ff;
+    margin-bottom: 20px;
+}
+
+.descripcion p {
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+.volver {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    padding: 10px 20px;
+    background: transparent;
+    color: white;
+    border: 1px solid #e6c6ff;
+    cursor: pointer;
+}
+
+@keyframes aparecerCarta {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes aparecerTexto {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ✨ THE GARDEN BEYOND — MAGICAL THEME ✨ */
+
+.personajes {
+    background:
+        radial-gradient(ellipse at 50% 45%, #302044 0%, #171020 48%, #09070d 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Brillo violeta detrás de las tarjetas */
+.personajes::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: #9b5de5;
+    opacity: 0.12;
+    filter: blur(120px);
+    border-radius: 50%;
+    animation: pulsoMagico 5s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.tarjetas {
+    position: relative;
+    z-index: 1;
+    gap: 28px;
+}
+
+/* Tarjetas mágicas */
+.tarjeta {
+    width: 260px;
+    max-height: 72vh;
+    object-fit: contain;
+    border-radius: 12px;
+    filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.15));
+    transition:
+        transform 0.4s ease,
+        filter 0.4s ease;
+    animation: aparecerMagico 1s ease both;
+}
+
+.tarjeta:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.tarjeta:nth-child(3) {
+    animation-delay: 0.24s;
+}
+
+.tarjeta:nth-child(4) {
+    animation-delay: 0.36s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-14px) scale(1.045);
+    filter:
+        drop-shadow(0 0 12px rgba(192, 132, 252, 0.8))
+        drop-shadow(0 0 28px rgba(139, 92, 246, 0.45));
+}
+
+@keyframes pulsoMagico {
+    from {
+        transform: scale(0.85);
+        opacity: 0.08;
+    }
+    to {
+        transform: scale(1.15);
+        opacity: 0.2;
+    }
+}
+
+@keyframes aparecerMagico {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Ficha del personaje */
+.detalle {
+    background:
+        radial-gradient(ellipse at 25% 50%, #352044 0%, #171020 48%, #09070d 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.tarjeta-grande {
+    filter:
+        drop-shadow(0 0 12px rgba(192, 132, 252, 0.35))
+        drop-shadow(0 0 30px rgba(139, 92, 246, 0.18));
+}
+
+.descripcion h1 {
+    text-shadow: 0 0 18px rgba(192, 132, 252, 0.55);
+}
+
+.volver {
+    border-radius: 20px;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.volver:hover {
+    background: rgba(192, 132, 252, 0.12);
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.3);
+}
+
+/* ✨ AURAS INDIVIDUALES DE LOS PERSONAJES ✨ */
+
+/* Marky — amarillo dorado */
+.tarjeta:nth-child(1):hover {
+    filter:
+        drop-shadow(0 0 10px #ffe66d)
+        drop-shadow(0 0 25px #ffcc33)
+        drop-shadow(0 0 45px rgba(255, 204, 51, 0.65));
+}
+
+/* Noah — celeste */
+.tarjeta:nth-child(2):hover {
+    filter:
+        drop-shadow(0 0 10px #8be9fd)
+        drop-shadow(0 0 25px #38bdf8)
+        drop-shadow(0 0 45px rgba(56, 189, 248, 0.65));
+}
+
+/* Marian — rosa */
+.tarjeta:nth-child(3):hover {
+    filter:
+        drop-shadow(0 0 10px #ff9ed8)
+        drop-shadow(0 0 25px #ff69b4)
+        drop-shadow(0 0 45px rgba(255, 105, 180, 0.65));
+}
+
+/* Velt — bordó */
+.tarjeta:nth-child(4):hover {
+    filter:
+        drop-shadow(0 0 10px #c43d5c)
+        drop-shadow(0 0 25px #800020)
+        drop-shadow(0 0 45px rgba(128, 0, 32, 0.75));
+}
+
+/* ✨ Giro mágico al volver a la galería */
+
+.tarjeta {
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+}
+
+.tarjeta.regresando {
+    animation: cartaRegresa 0.7s ease-in-out;
+}
+
+@keyframes cartaRegresa {
+    0% {
+        opacity: 0;
+        transform: perspective(800px) rotateY(180deg) scale(0.65);
+    }
+
+    60% {
+        opacity: 1;
+        transform: perspective(800px) rotateY(-15deg) scale(1.08);
+    }
+
+    100% {
+        opacity: 1;
+        transform: perspective(800px) rotateY(0deg) scale(1);
+    }
+}
+.boton-audio {
+    margin-top: 18px;
+    padding: 12px 22px;
+    color: #f3d9ff;
+    background: rgba(139, 92, 246, 0.15);
+    border: 1px solid #b784f7;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.boton-audio:hover {
+    background: rgba(168, 85, 247, 0.35);
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.6);
+    transform: scale(1.05);
+}
+.info-personaje {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(192, 132, 252, 0.25);
+    color: #d8cde3;
+    line-height: 1.8;
+    white-space: pre-line;
+}

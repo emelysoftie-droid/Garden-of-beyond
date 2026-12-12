@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>The Garden Beyond</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="portada" id="portada">
+
+    <button class="boton-entrar" id="entrar">
+        ENTRAR
+    </button>
+
+</main>
+
+<section class="personajes" id="personajes">
+
+    <div class="tarjetas">
+
+        <img src="assets/personajes/marky.png" class="tarjeta" alt="Marky">
+
+        <img src="assets/personajes/noah.png" class="tarjeta" alt="Noah">
+
+        <img src="assets/personajes/marian.png" class="tarjeta" alt="Marian">
+
+        <img src="assets/personajes/velt.png" class="tarjeta" alt="Velt">
+
+    </div>
+
+</section>
+
+<section class="detalle" id="detalle">
+
+    <button id="volver" class="volver">← VOLVER</button>
+
+    <div class="detalle-contenido">
+        <div class="carta-elegida" id="carta-elegida"></div>
+
+        <div class="descripcion">
+            <h1 id="detalle-nombre"></h1>
+            <p id="detalle-texto"></p>
+            <div id="detalle-info" class="info-personaje"></div>
+            <button id="reproducir-audio" class="boton-audio">
+    🔊 ESCUCHAR VOZ
+</button>
+        </div>
+    </div>
+
+</section>
+
+
+<script>
+const portada = document.getElementById("portada");
+const personajes = document.getElementById("personajes");
+const detalle = document.getElementById("detalle");
+const cartaElegida = document.getElementById("carta-elegida");
+const nombre = document.getElementById("detalle-nombre");
+const texto = document.getElementById("detalle-texto");
+const info = document.getElementById("detalle-info");
+const volver = document.getElementById("volver");
+
+const datos = {
+    marky: {
+        nombre: "Marky",
+        descripcion: "Necesitas motivación? entonces Marky es tu mejor amiga,vive aventuras junto ala capitana de los guardianes,su rapidez y fuerza te hará confiar en ti",
+        info:"Edad: 18 años\nEspecie: Híbrida\nRol: Capitana de los guardianes\nVoz:Krista/Sarapura",
+    },
+    noah: {
+        nombre: "Noah",
+        descripcion: "Noah el principe  ecerrado de una torre de cualquer cuento,pero con un temperamento que te hará enamorarte de su suavidad,su historia tiene trompiezos pero fuerza de la naturaleza",
+        info:" Edad:22 años\nEspecie:???\nRol:guardian y principe\nVoz:jailden"
+    },
+    marian: {
+        nombre: "Marian",
+        descripcion: "celoso de su belleza?quien no lo estaria!,la dragona con exelente voz y fuerza que puede conquistarte como matarte,su musica es mas fuerte que el odio",
+        info:"Edad:25\nEspecie:Hibrida Dragón\nRol:guardiana y idol\nVoz:Vivii"
+    },
+    velt: {
+        nombre: "Velt",
+        descripcion: "hermoso delirio del amor,suave y delicado como su hermana gemela,sus letras son un consuelo del amor que persigue todos los dias por el valle",
+        info:"Edad:25 años\nEspecie: Hibrido Dragón\nRol:Guardian y autor de canciones\nVoz:Velt"
+    }
+};
+
+document.getElementById("entrar").onclick = function() {
+    portada.style.display = "none";
+    personajes.style.display = "flex";
+};
+
+document.querySelectorAll(".tarjeta").forEach(function(tarjeta) {
+    tarjeta.addEventListener("mouseenter", function() {
+    reproducirAudio(tarjeta.alt.toLowerCase());
+});
+    tarjeta.onclick = function() {
+        const id = tarjeta.alt.toLowerCase();
+        const personaje = datos[id];
+
+        if (!personaje) {
+            alert("No encuentro los datos de este personaje: " + id);
+            return;
+        }
+
+        cartaElegida.innerHTML = "";
+
+        const imagen = document.createElement("img");
+        imagen.src = tarjeta.src;
+        imagen.alt = personaje.nombre;
+        imagen.className = "tarjeta-grande";
+
+        cartaElegida.appendChild(imagen);
+        nombre.textContent = personaje.nombre;
+        texto.textContent = personaje.descripcion;
+        info.textContent = personaje.info;
+
+        personajes.style.display = "none";
+        detalle.style.display = "flex";
+    };
+});
+
+
+volver.onclick = function() {
+    detalle.style.display = "none";
+    personajes.style.display = "flex";
+
+    const tarjetas = document.querySelectorAll(".tarjeta");
+
+    tarjetas.forEach(function(tarjeta) {
+        tarjeta.classList.remove("regresando");
+    });
+
+    void document.querySelector(".tarjetas").offsetWidth;
+
+    tarjetas.forEach(function(tarjeta, indice) {
+        setTimeout(function() {
+            tarjeta.classList.add("regresando");
+        }, indice * 120);
+    });
+};
+
+const audios = {
+    marky: new Audio("./assets/audios/marky.mp3"),
+    noah: new Audio("./assets/audios/noah.mp3"),
+    marian: new Audio("./assets/audios/marian.mp3"),
+    velt: new Audio("./assets/audios/velt.wav"),
+    feid: new Audio("./assets/audios/feid.mp3")
+};
+
+function reproducirAudio(id) {
+    const audio = audios[id];
+
+    if (!audio) {
+        console.error("No existe audio para:", id);
+        return;
+    }
+
+    Object.values(audios).forEach(function(a) {
+        a.pause();
+        a.currentTime = 0;
+    });
+
+    audio.play().then(function() {
+        console.log("Audio reproduciéndose:", id);
+    }).catch(function(error) {
+        console.error("Error al reproducir:", error);
+    });
+}
+
+function reproducirAudio(id) {
+    Object.values(audios).forEach(function(audio) {
+        audio.pause();
+        audio.currentTime = 0;
+    });
+
+    if (audios[id]) {
+        audios[id].play().catch(function(error) {
+            console.log("No se pudo reproducir el audio:", error);
+        });
+    }
+}
+document.getElementById("reproducir-audio").onclick = function() {
+    const personajeActual = document
+        .getElementById("detalle-nombre")
+        .textContent.toLowerCase();
+
+    reproducirAudio(personajeActual);
+};
+</script>
+
+
+</body>
+
+</html>
